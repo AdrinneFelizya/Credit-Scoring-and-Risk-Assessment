@@ -1,0 +1,509 @@
+:root {
+    --bg-ink: #10213a;
+    --bg-cream: #f8efe4;
+    --panel: rgba(255, 250, 245, 0.84);
+    --panel-strong: rgba(255, 255, 255, 0.92);
+    --line: rgba(16, 33, 58, 0.12);
+    --text-main: #16233b;
+    --text-soft: #5f6882;
+    --accent-coral: #ff8a5b;
+    --accent-gold: #f3c969;
+    --accent-blue: #4f7cff;
+    --shadow: 0 28px 80px rgba(19, 36, 66, 0.18);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    font-family: "Space Grotesk", "Segoe UI", sans-serif;
+    color: var(--text-main);
+    background:
+        radial-gradient(circle at top left, rgba(255, 138, 91, 0.28), transparent 32%),
+        radial-gradient(circle at top right, rgba(79, 124, 255, 0.2), transparent 26%),
+        linear-gradient(135deg, #fbf6ef 0%, #f5ecdf 45%, #efe5db 100%);
+    overflow-x: hidden;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    border-radius: 999px;
+    filter: blur(8px);
+    pointer-events: none;
+}
+
+body::before {
+    width: 240px;
+    height: 240px;
+    top: 8%;
+    left: -60px;
+    background: rgba(255, 138, 91, 0.18);
+}
+
+body::after {
+    width: 360px;
+    height: 360px;
+    right: -120px;
+    bottom: -40px;
+    background: rgba(79, 124, 255, 0.12);
+}
+
+.page-shell {
+    width: min(760px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 48px 0;
+}
+
+.section-tag,
+.result-kicker {
+    margin: 0 0 12px;
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.calculator-card h2,
+.result-card h3 {
+    margin: 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    line-height: 0.95;
+}
+
+.card-header p,
+.result-card p {
+    margin: 18px 0 0;
+    max-width: 34rem;
+    line-height: 1.7;
+    color: var(--text-soft);
+}
+
+.calculator-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 30px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(18px);
+    animation: rise-in 700ms ease-out both;
+    padding: 38px;
+    background: linear-gradient(180deg, var(--panel-strong), var(--panel));
+}
+
+.calculator-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(120deg, rgba(255, 138, 91, 0.08), transparent 42%),
+        radial-gradient(circle at top right, rgba(79, 124, 255, 0.12), transparent 32%);
+    pointer-events: none;
+}
+
+.card-header,
+.score-form,
+.result-card {
+    position: relative;
+    z-index: 1;
+}
+
+.section-tag {
+    color: var(--accent-blue);
+}
+
+.card-header h2 {
+    font-size: clamp(2.6rem, 4vw, 3.5rem);
+    color: var(--text-main);
+}
+
+.card-header p {
+    color: var(--text-soft);
+}
+
+.score-form {
+    margin-top: 28px;
+    display: grid;
+    gap: 18px;
+}
+
+.input-group {
+    display: grid;
+    gap: 10px;
+    font-size: 0.95rem;
+    color: var(--text-main);
+}
+
+.input-group span {
+    font-weight: 600;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.88);
+    font: inherit;
+    color: var(--text-main);
+    transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: rgba(79, 124, 255, 0.55);
+    box-shadow: 0 0 0 5px rgba(79, 124, 255, 0.12);
+    transform: translateY(-1px);
+}
+
+button {
+    margin-top: 8px;
+    border: 0;
+    border-radius: 18px;
+    padding: 16px 20px;
+    font: inherit;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--accent-coral), #ff6a88 52%, var(--accent-blue));
+    box-shadow: 0 18px 34px rgba(255, 106, 136, 0.28);
+    transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 22px 36px rgba(255, 106, 136, 0.34);
+    filter: saturate(1.08);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.result-card {
+    margin-top: 24px;
+    padding: 24px;
+    border-radius: 24px;
+    border: 1px solid rgba(16, 33, 58, 0.08);
+    background: rgba(255, 255, 255, 0.72);
+    min-height: 170px;
+    transition: transform 220ms ease, background 220ms ease, color 220ms ease;
+    --risk-progress: 28%;
+    --risk-accent: #1ba672;
+}
+
+.metrics-card {
+    margin-top: 24px;
+    padding: 24px;
+    border-radius: 24px;
+    border: 1px solid rgba(16, 33, 58, 0.08);
+    background: rgba(255, 255, 255, 0.72);
+    position: relative;
+    z-index: 1;
+}
+
+.metrics-card h3 {
+    margin: 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 2rem;
+    color: var(--text-main);
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.metric-tile {
+    padding: 16px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(16, 33, 58, 0.08);
+}
+
+.metric-visual {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.performance-chart {
+    padding: 18px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(16, 33, 58, 0.08);
+    display: grid;
+    gap: 14px;
+}
+
+.performance-bar {
+    display: grid;
+    gap: 8px;
+}
+
+.performance-copy {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.performance-track {
+    width: 100%;
+    height: 14px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(16, 33, 58, 0.08);
+}
+
+.performance-fill {
+    height: 100%;
+    border-radius: inherit;
+    animation: bar-grow 700ms ease-out both;
+}
+
+.accuracy-fill {
+    background: linear-gradient(90deg, #4f7cff, #60b7ff);
+}
+
+.precision-fill {
+    background: linear-gradient(90deg, #7a5cff, #b087ff);
+}
+
+.metrics-note {
+    margin-top: 14px !important;
+}
+
+
+
+.metrics-note {
+    margin-top: 14px !important;
+}
+
+.result-card.empty {
+    border-style: dashed;
+}
+
+.result-card h3 {
+    margin-top: 6px;
+    font-size: 2.3rem;
+    color: var(--text-main);
+}
+
+.result-kicker {
+    color: var(--accent-blue);
+}
+
+.result-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.result-visuals {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.metric {
+    padding: 16px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(16, 33, 58, 0.08);
+}
+
+.metric-label {
+    display: block;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-soft);
+}
+
+.metric-value {
+    display: block;
+    margin-top: 8px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.chart-panel {
+    padding: 18px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(16, 33, 58, 0.08);
+}
+
+.chart-title {
+    display: block;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-soft);
+}
+
+.chart-note {
+    color: var(--text-soft) !important;
+    font-size: 0.94rem;
+}
+
+.risk-gauge {
+    display: grid;
+    place-items: center;
+    margin-top: 14px;
+}
+
+.gauge-ring {
+    width: 176px;
+    height: 176px;
+    padding: 16px;
+    border-radius: 50%;
+    background:
+        conic-gradient(var(--risk-accent) 0 var(--risk-progress), rgba(22, 35, 59, 0.08) var(--risk-progress) 100%);
+    box-shadow: inset 0 0 0 1px rgba(16, 33, 58, 0.05);
+}
+
+.gauge-center {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.94);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    box-shadow: inset 0 0 0 1px rgba(16, 33, 58, 0.04);
+}
+
+.gauge-value {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.gauge-label {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.88rem;
+    color: var(--text-soft);
+}
+
+.mini-bars {
+    display: grid;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.bar-row {
+    display: grid;
+    gap: 8px;
+}
+
+.bar-copy {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+}
+
+.bar-label,
+.bar-number {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.bar-track {
+    width: 100%;
+    height: 14px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(16, 33, 58, 0.08);
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: inherit;
+    animation: bar-grow 700ms ease-out both;
+}
+
+.income-fill {
+    background: linear-gradient(90deg, #4f7cff, #60b7ff);
+}
+
+.debt-fill {
+    background: linear-gradient(90deg, #ff8a5b, #ff6a88);
+}
+
+.result-card.risk-low {
+    background: linear-gradient(145deg, rgba(233, 255, 244, 0.94), rgba(255, 255, 255, 0.84));
+}
+
+.result-card.risk-low .result-kicker {
+    color: #18815b;
+}
+
+.result-card.risk-medium {
+    background: linear-gradient(145deg, rgba(255, 248, 231, 0.96), rgba(255, 255, 255, 0.84));
+}
+
+.result-card.risk-medium .result-kicker {
+    color: #bf7b11;
+}
+
+.result-card.risk-high {
+    background: linear-gradient(145deg, rgba(255, 239, 232, 0.98), rgba(255, 255, 255, 0.84));
+}
+
+.result-card.risk-high .result-kicker {
+    color: #c4542e;
+}
+
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bar-grow {
+    from {
+        width: 0;
+    }
+}
+
+@media (max-width: 900px) {
+    .page-shell {
+        width: min(100% - 24px, 760px);
+        padding: 20px 0 32px;
+    }
+
+    .calculator-card {
+        padding: 28px;
+    }
+
+    .hero-stats,
+    .result-metrics,
+    .result-visuals,
+    .metrics-grid,
+    .metric-visual {
+        grid-template-columns: 1fr;
+    }
+
+}

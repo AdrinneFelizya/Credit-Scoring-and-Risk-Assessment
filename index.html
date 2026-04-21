@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Credit Scoring App</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-shell">
+        <section class="calculator-card">
+            <div class="card-header">
+                <p class="section-tag">Risk calculator</p>
+                <h2>Credit scoring and risk assessment</h2>
+                <p>Enter a few details to generate your score, risk band, and supporting charts.</p>
+            </div>
+
+            <form id="scoreForm" class="score-form">
+                <label class="input-group" for="income">
+                    <span>Monthly income</span>
+                    <input type="number" id="income" placeholder="e.g. 5000" required>
+                </label>
+
+                <label class="input-group" for="debt">
+                    <span>Total debt</span>
+                    <input type="number" id="debt" placeholder="e.g. 1200" required>
+                </label>
+
+                <label class="input-group" for="age">
+                    <span>Age</span>
+                    <input type="number" id="age" placeholder="e.g. 30" required>
+                </label>
+
+                <button type="submit">Calculate score</button>
+            </form>
+
+            <div id="result" class="result-card empty">
+                <p class="result-kicker">Your result will appear here</p>
+                <h3>Ready when you are</h3>
+                <p>Submit the form to see a score summary and risk outlook.</p>
+            </div>
+
+            <section id="metricsPanel" class="metrics-card">
+                <p class="section-tag">Model metrics</p>
+                <h3>Evaluation summary</h3>
+                <p id="metricsSummary">Loading current training and testing metrics.</p>
+                <div id="metricsGrid" class="metrics-grid"></div>
+            </section>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
